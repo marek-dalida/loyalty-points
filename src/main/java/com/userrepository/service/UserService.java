@@ -1,8 +1,8 @@
 package com.userrepository.service;
 
-import com.userrepository.model.User;
 import com.userrepository.exception.InvalidReferralCodeException;
 import com.userrepository.exception.UserAlreadyExistsException;
+import com.userrepository.model.User;
 import com.userrepository.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -22,6 +22,8 @@ public class UserService {
         if (userRepository.existsByReferralCode(referralCode)) {
             throw new InvalidReferralCodeException("Referral code has already been claimed");
         }
+
+        // todo jwt
 
         User newUser = new User();
         newUser.setEmail(email);
