@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: userRepository
+  datasource:
+    url: jdbc:h2:mem:authdb
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+  h2:
+    console:
+      enabled: true
+
+jwt:
+  secret: 8EogeKzHPzsrlyMpOCjb/Z/evdXD1dpFbDJlTCXXuwE=
+  expiration-ms: 3600000
