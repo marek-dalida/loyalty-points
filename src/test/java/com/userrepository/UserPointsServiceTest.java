@@ -1,13 +1,13 @@
 package com.userrepository;
 
 import com.userrepository.model.AccountType;
+import com.userrepository.model.AppUser;
 import com.userrepository.model.PartnerType;
 import com.userrepository.model.Transaction;
-import com.userrepository.model.User;
 import com.userrepository.repository.TransactionRepository;
 import com.userrepository.repository.UserRepository;
-import com.userrepository.service.TransactionPointsService;
-import com.userrepository.service.UserPointsService;
+import com.userrepository.service.points.TransactionPointsService;
+import com.userrepository.service.points.UserPointsService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -34,12 +34,11 @@ public class UserPointsServiceTest {
     @Mock
     private TransactionRepository transactionRepository;
 
-    private TransactionPointsService transactionPointsService;
     private UserPointsService userPointsService;
 
     @BeforeEach
     void setUp() {
-        transactionPointsService = Mockito.spy(new TransactionPointsService(transactionRepository));
+        TransactionPointsService transactionPointsService = Mockito.spy(new TransactionPointsService(transactionRepository));
 
         userPointsService = new UserPointsService(transactionPointsService, userRepository);
     }
@@ -47,11 +46,10 @@ public class UserPointsServiceTest {
     @Test
     void shouldCalculateUserPoints() {
 
-        User testUser = new User();
+        AppUser testUser = new AppUser();
         testUser.setId(1L);
         testUser.setEmail("tom@example.com");
         testUser.setName("Tom Smith");
-        testUser.setReferralCode("REF-78211");
         testUser.setAccountType(AccountType.BASIC);
 
         var testTransaction = Transaction.builder()

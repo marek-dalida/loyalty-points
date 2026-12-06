@@ -1,6 +1,6 @@
-package com.userrepository.service;
+package com.userrepository.service.points;
 
-import com.userrepository.model.User;
+import com.userrepository.model.AppUser;
 import com.userrepository.repository.UserRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,7 +20,7 @@ public class UserPointsService implements IPointsService {
         return calcPoints(user);
     }
 
-    public BigDecimal calcPoints(User user) {
+    public BigDecimal calcPoints(AppUser user) {
         return user.getTransactions().stream()
                 .map(transactionPointsService::calcPoints)
                 .reduce(BigDecimal::add)

@@ -1,8 +1,9 @@
 package com.userrepository;
 
+import com.userrepository.dto.RegisterRequest;
 import com.userrepository.exception.UserAlreadyExistsException;
 import com.userrepository.repository.UserRepository;
-import com.userrepository.service.UserService;
+import com.userrepository.service.user.UserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -27,9 +28,9 @@ class UserServiceTest {
         String existingEmail = "test@example.com";
         when(userRepository.existsByEmail(existingEmail)).thenReturn(true);
 
-
+        var registerReq = new RegisterRequest(existingEmail, "ABC1234");
         assertThrows(UserAlreadyExistsException.class, () -> {
-            userService.registerUser(existingEmail, "John Doe", "ABC1234");
+            userService.registerUser(registerReq);
         });
     }
 }

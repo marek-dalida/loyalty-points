@@ -1,4 +1,4 @@
-package com.userrepository.service;
+package com.userrepository.service.points;
 
 import java.math.BigDecimal;
 

@@ -12,23 +12,29 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-public class User {
+public class AppUser {
     @Id
     @GeneratedValue
     private Long id;
 
+    @Column(unique = true, nullable = false)
     private String email;
+
+    @Column(nullable = false)
+    private String password;
+
     private String name;
-    private String referralCode;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "account_type", nullable = false, length = 20)
     private AccountType accountType;
 
-    @OneToMany
+    @OneToMany(mappedBy = "user")
     List<Transaction> transactions;
 
-    public User(String name, String email, String referralCode, AccountType accountType) {
+    public AppUser(String name, String email, AccountType accountType) {
         this.name = name;
         this.email = email;
-        this.referralCode = referralCode;
         this.accountType = accountType;
     }
 }

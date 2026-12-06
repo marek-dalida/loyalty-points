@@ -1,11 +1,11 @@
 package com.userrepository;
 
 import com.userrepository.model.AccountType;
+import com.userrepository.model.AppUser;
 import com.userrepository.model.PartnerType;
 import com.userrepository.model.Transaction;
-import com.userrepository.model.User;
 import com.userrepository.repository.TransactionRepository;
-import com.userrepository.service.TransactionPointsService;
+import com.userrepository.service.points.TransactionPointsService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -33,11 +33,10 @@ public class TransactionPointsServiceTest {
     @Test
     void shouldCalculateTransactionPoints() {
 
-        User testUser = new User();
+        AppUser testUser = new AppUser();
         testUser.setId(1L);
         testUser.setEmail("alex@example.com");
         testUser.setName("Alex Hunter");
-        testUser.setReferralCode("REF-12345");
         testUser.setAccountType(AccountType.BASIC);
 
         var testTransaction = Transaction.builder()

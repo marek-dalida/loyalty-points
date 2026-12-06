@@ -1,17 +1,14 @@
 spring:
   application:
-    name: userRepository
+    name: loyaltyPoints
   datasource:
-    url: jdbc:h2:mem:authdb
-    username: sa
-    password:
+    url: jdbc:postgresql://localhost:5432/loyaltyPoints
+    username: admin
+    password: admin
   jpa:
     hibernate:
       ddl-auto: update
-  h2:
-    console:
-      enabled: true
-
+    open-in-view: false
 jwt:
   secret: 8EogeKzHPzsrlyMpOCjb/Z/evdXD1dpFbDJlTCXXuwE=
   expiration-ms: 3600000

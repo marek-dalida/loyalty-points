@@ -1,4 +1,4 @@
-package com.userrepository.service;
+package com.userrepository.service.points;
 
 import com.userrepository.model.Transaction;
 import com.userrepository.repository.TransactionRepository;

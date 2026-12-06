@@ -21,12 +21,15 @@ public class Transaction {
     @GeneratedValue
     private Long id;
 
-    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", referencedColumnName = "id")
-    private User user;
+    private AppUser user;
 
     private BigDecimal amount;
     private BigDecimal refundAmount;
     private Date transactionDate;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "partner_type", nullable = false, length = 20)
     private PartnerType partnerType;
 }
