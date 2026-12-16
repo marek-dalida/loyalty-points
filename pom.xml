@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com</groupId>
-    <artifactId>userRepository</artifactId>
+    <artifactId>loyalty-points</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>userRepository</name>
-    <description>userRepository</description>
+    <name>LoyaltyPoints</name>
+    <description>Loyalty points application</description>
     <url/>
     <licenses>
         <license/>

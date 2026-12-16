@@ -1,1 +1,3 @@
-User Repository - simple app for testing TDD (Test driven development)
+LoyaltyPoints - loyalty points application.
+
+Simple loyalty points app with jwt auth for learning purposes.
