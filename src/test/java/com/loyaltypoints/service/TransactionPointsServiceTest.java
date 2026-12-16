@@ -1,6 +1,5 @@
 package com.loyaltypoints.service;
 
-import com.loyaltypoints.model.AccountType;
 import com.loyaltypoints.model.AppUser;
 import com.loyaltypoints.model.PartnerType;
 import com.loyaltypoints.model.Transaction;
@@ -15,7 +14,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.util.Date;
-import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
@@ -38,11 +36,7 @@ public class TransactionPointsServiceTest {
     @Test
     void shouldCalculateTransactionPoints() {
 
-        AppUser testUser = new AppUser();
-        testUser.setId(1L);
-        testUser.setEmail("alex@example.com");
-        testUser.setName("Alex Hunter");
-        testUser.setAccountType(AccountType.BASIC);
+        AppUser testUser = new AppUser("tom@example.com", "unused-in-this-test");
 
         var testTransaction = Transaction.builder()
                 .id(1L)
@@ -63,16 +57,11 @@ public class TransactionPointsServiceTest {
     @Test
     void shouldCalculateUserPoints() {
 
-        AppUser testUser = new AppUser();
-        testUser.setId(1L);
-        testUser.setEmail("tom@example.com");
-        testUser.setName("Tom Smith");
-        testUser.setAccountType(AccountType.BASIC);
+        AppUser testUser = new AppUser("tom@example.com", "unused-in-this-test");
 
         var testTransaction = Transaction.builder()
                 .id(1L)
                 .transactionDate(new Date())
-                .user(testUser)
                 .amount(BigDecimal.valueOf(120))
                 .refundAmount(BigDecimal.ZERO)
                 .partnerType(PartnerType.BP)
@@ -81,17 +70,17 @@ public class TransactionPointsServiceTest {
         var testTransaction2 = Transaction.builder()
                 .id(2L)
                 .transactionDate(new Date())
-                .user(testUser)
                 .amount(BigDecimal.valueOf(100))
                 .refundAmount(BigDecimal.valueOf(40))
                 .partnerType(PartnerType.ALDI)
                 .build();
 
-        testUser.setTransactions(List.of(testTransaction, testTransaction2));
+        testUser.addTransaction(testTransaction);
+        testUser.addTransaction(testTransaction2);
 
-        when(userRepository.findById(anyLong())).thenReturn(Optional.of(testUser));
+        when(userRepository.findById(1L)).thenReturn(Optional.of(testUser));
 
-        var calculatedPoints = transactionPointsService.calcUserPoints(testUser.getId());
+        var calculatedPoints = transactionPointsService.calcUserPoints(1L);
         assertNotNull(calculatedPoints);
         assertThat(calculatedPoints).isEqualTo(BigDecimal.valueOf(120.0));
 

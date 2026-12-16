@@ -1,10 +1,7 @@
 package com.loyaltypoints.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -14,7 +11,7 @@ import java.util.Date;
 @Getter
 @Builder
 @AllArgsConstructor
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Transaction {
 
     @Id
@@ -32,4 +29,8 @@ public class Transaction {
     @Enumerated(EnumType.STRING)
     @Column(name = "partner_type", nullable = false, length = 20)
     private PartnerType partnerType;
+
+    void assignUser(AppUser user) {
+        this.user = user;
+    }
 }

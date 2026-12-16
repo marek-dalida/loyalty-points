@@ -1,7 +1,6 @@
 package com.loyaltypoints.repository;
 
 
-import com.loyaltypoints.model.AccountType;
 import com.loyaltypoints.model.AppUser;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,15 +20,13 @@ class UserRepositoryTest {
 
     @Test
     void shouldReturnTrueWhenReferralCodeExists() {
-        AppUser existingUser = new AppUser();
-        existingUser.setEmail("alex@example.com");
-        existingUser.setName("Alex Hunter");
-        existingUser.setPassword("gaddfasdfasfads");
-        existingUser.setAccountType(AccountType.BASIC);
+
+        var email = "alex@example.com";
+        AppUser existingUser = new AppUser(email, "unused-in-this-test");
 
         entityManager.merge(existingUser);
 
-        boolean exists = userRepository.existsByEmail("alex@example.com");
+        boolean exists = userRepository.existsByEmail(email);
 
         assertThat(exists).isTrue();
     }
